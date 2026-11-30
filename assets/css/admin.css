@@ -1,0 +1,7 @@
+#sim0hzl_product_data .sim0hzl-pictogram-choices { margin: 0 0 0 162px; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 4px 12px; }
+#sim0hzl_product_data .sim0hzl-pictogram-choices label { float: none; width: auto; margin: 0; display: flex; align-items: center; gap: 6px; }
+#sim0hzl_product_data .sim0hzl-pictogram-choices img { width: 32px; height: 32px; }
+#sim0hzl_product_data fieldset.form-field legend { float: left; width: 150px; margin: 0 0 0 -150px; padding: 0; }
+#sim0hzl_product_data .sim0hzl-note { margin-left: 12px; font-style: italic; }
+#sim0hzl_product_data .select2-container { width: calc(100% - 24px) !important; max-width: 640px; }
+#sim0hzl_product_data .select2-container .select2-selection__choice { white-space: normal; max-width: 100%; box-sizing: border-box; }

@@ -1,0 +1,297 @@
+# Copyright (C) 2026 Joe Simo
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Sim0 Hazard Labels (CLP) for WooCommerce 1.0.1\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sim0-hazard-labels-for-woocommerce\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-11-23T12:52:17+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: sim0-hazard-labels-for-woocommerce\n"
+
+#. Plugin Name of the plugin
+#: sim0-hazard-labels-for-woocommerce.php
+msgid "Sim0 Hazard Labels (CLP) for WooCommerce"
+msgstr ""
+
+#. Description of the plugin
+#: sim0-hazard-labels-for-woocommerce.php
+msgid "Show CLP hazard pictograms, signal word, H, EUH and P statements, UFI and supplier details on WooCommerce product pages."
+msgstr ""
+
+#. Author of the plugin
+#: sim0-hazard-labels-for-woocommerce.php
+msgid "Joe Simo"
+msgstr ""
+
+#: includes/class-sim0hzl-admin.php:35
+#: includes/class-sim0hzl-settings.php:47
+#: includes/class-sim0hzl-settings.php:66
+msgid "Hazard labels"
+msgstr ""
+
+#: includes/class-sim0hzl-admin.php:71
+msgid "Search by code or text"
+msgstr ""
+
+#: includes/class-sim0hzl-admin.php:97
+msgid "Show on product page"
+msgstr ""
+
+#: includes/class-sim0hzl-admin.php:98
+msgid "Show the hazard label elements entered below on the product page."
+msgstr ""
+
+#: includes/class-sim0hzl-admin.php:105
+msgid "Pictograms"
+msgstr ""
+
+#: includes/class-sim0hzl-admin.php:115
+msgid "Signal word"
+msgstr ""
+
+#: includes/class-sim0hzl-admin.php:116
+msgid "None"
+msgstr ""
+
+#: includes/class-sim0hzl-admin.php:123
+msgid "Hazard statements (H and EUH)"
+msgstr ""
+
+#: includes/class-sim0hzl-admin.php:124
+msgid "Precautionary statements (P)"
+msgstr ""
+
+#: includes/class-sim0hzl-admin.php:131
+msgid "Hazardous substances"
+msgstr ""
+
+#: includes/class-sim0hzl-admin.php:132
+msgid "The substances named on the product label, for example Contains: linalool."
+msgstr ""
+
+#: includes/class-sim0hzl-admin.php:141
+msgid "UFI"
+msgstr ""
+
+#: includes/class-sim0hzl-admin.php:143
+msgid "Unique formula identifier, 16 characters in four groups. The UFI: prefix is optional."
+msgstr ""
+
+#: includes/class-sim0hzl-admin.php:151
+#: includes/class-sim0hzl-frontend.php:259
+msgid "Nominal quantity"
+msgstr ""
+
+#: includes/class-sim0hzl-admin.php:152
+msgid "500 ml"
+msgstr ""
+
+#: includes/class-sim0hzl-admin.php:159
+msgid "Safety data sheet link"
+msgstr ""
+
+#: includes/class-sim0hzl-admin.php:162
+msgid "Optional. A link to the safety data sheet, for example a PDF in your Media Library."
+msgstr ""
+
+#: includes/class-sim0hzl-admin.php:170
+msgid "Supplier details. Leave all three empty to use the store default from the settings."
+msgstr ""
+
+#: includes/class-sim0hzl-admin.php:174
+#: includes/class-sim0hzl-settings.php:108
+msgid "Supplier name"
+msgstr ""
+
+#: includes/class-sim0hzl-admin.php:181
+#: includes/class-sim0hzl-settings.php:114
+msgid "Supplier address"
+msgstr ""
+
+#: includes/class-sim0hzl-admin.php:189
+#: includes/class-sim0hzl-settings.php:122
+msgid "Supplier phone"
+msgstr ""
+
+#: includes/class-sim0hzl-data.php:162
+msgid "The UFI was not saved: use the format XXXX-XXXX-XXXX-XXXX with digits and capital letters."
+msgstr ""
+
+#: includes/class-sim0hzl-data.php:169
+msgid "The safety data sheet link was not saved: use a full web address starting with https:// or http://."
+msgstr ""
+
+#: includes/class-sim0hzl-frontend.php:58
+#: includes/class-sim0hzl-settings.php:88
+msgid "Hazard information"
+msgstr ""
+
+#: includes/class-sim0hzl-frontend.php:250
+msgid "Hazard statements"
+msgstr ""
+
+#: includes/class-sim0hzl-frontend.php:251
+msgid "Precautionary statements"
+msgstr ""
+
+#: includes/class-sim0hzl-frontend.php:253
+msgid "Contains"
+msgstr ""
+
+#: includes/class-sim0hzl-frontend.php:262
+msgid "Supplier"
+msgstr ""
+
+#: includes/class-sim0hzl-frontend.php:274
+msgid "Safety data sheet"
+msgstr ""
+
+#: includes/class-sim0hzl-frontend.php:285
+msgid "Always follow the information on the product label."
+msgstr ""
+
+#: includes/class-sim0hzl-onboarding.php:146
+msgid "Edit your newest product"
+msgstr ""
+
+#: includes/class-sim0hzl-onboarding.php:151
+msgid "Add a product"
+msgstr ""
+
+#: includes/class-sim0hzl-onboarding.php:163
+msgid "Not showing yet."
+msgstr ""
+
+#: includes/class-sim0hzl-onboarding.php:164
+msgid "Open a product, choose the Hazard labels tab in the Product data box, pick the pictograms, signal word and statements, then update the product."
+msgstr ""
+
+#: includes/class-sim0hzl-onboarding.php:168
+msgid "Showing on your product pages."
+msgstr ""
+
+#: includes/class-sim0hzl-onboarding.php:171
+msgid "View a product with a label"
+msgstr ""
+
+#: includes/class-sim0hzl-onboarding.php:193
+msgid "Sim0 Hazard Labels (CLP) is active, but your shoppers do not see a label yet."
+msgstr ""
+
+#: includes/class-sim0hzl-onboarding.php:194
+msgid "Labels are filled in one product at a time. Open a simple or variable product, choose the Hazard labels tab in the Product data box, pick the pictograms, signal word and statements, then update the product."
+msgstr ""
+
+#: includes/class-sim0hzl-onboarding.php:196
+msgid "Hazard label settings"
+msgstr ""
+
+#: includes/class-sim0hzl-onboarding.php:197
+msgid "Dismiss this notice"
+msgstr ""
+
+#: includes/class-sim0hzl-onboarding.php:245
+msgid "You are not allowed to do this."
+msgstr ""
+
+#: includes/class-sim0hzl-plugin.php:67
+msgid "Paused: Hazard Labels (CLP) for WooCommerce is active and shows the hazard labels. Your saved data is kept."
+msgstr ""
+
+#: includes/class-sim0hzl-settings.php:67
+msgid "Enter the label elements for each product in the product editor (Product data, Hazard labels tab). This plugin displays what you enter; it does not classify products and it is not legal advice."
+msgstr ""
+
+#: includes/class-sim0hzl-settings.php:72
+msgid "Product page"
+msgstr ""
+
+#: includes/class-sim0hzl-settings.php:77
+msgid "In its own product tab"
+msgstr ""
+
+#: includes/class-sim0hzl-settings.php:78
+msgid "Below the price"
+msgstr ""
+
+#: includes/class-sim0hzl-settings.php:79
+msgid "Below the add to cart button"
+msgstr ""
+
+#: includes/class-sim0hzl-settings.php:80
+msgid "Do not show automatically (use the [sim0_hazard_label] shortcode)"
+msgstr ""
+
+#: includes/class-sim0hzl-settings.php:84
+msgid "Tab title"
+msgstr ""
+
+#: includes/class-sim0hzl-settings.php:91
+msgid "Remove data on uninstall"
+msgstr ""
+
+#: includes/class-sim0hzl-settings.php:92
+msgid "Delete all hazard label product data and settings when the plugin is deleted."
+msgstr ""
+
+#: includes/class-sim0hzl-settings.php:102
+msgid "Default supplier"
+msgstr ""
+
+#: includes/class-sim0hzl-settings.php:103
+msgid "Shown for products that have no supplier details of their own."
+msgstr ""
+
+#: includes/class-sim0hzl-settings.php:141
+msgid "Settings"
+msgstr ""
+
+#: includes/class-sim0hzl-statements.php:93
+msgid "Exploding bomb"
+msgstr ""
+
+#: includes/class-sim0hzl-statements.php:94
+msgid "Flame"
+msgstr ""
+
+#: includes/class-sim0hzl-statements.php:95
+msgid "Flame over circle"
+msgstr ""
+
+#: includes/class-sim0hzl-statements.php:96
+msgid "Gas cylinder"
+msgstr ""
+
+#: includes/class-sim0hzl-statements.php:97
+msgid "Corrosion"
+msgstr ""
+
+#: includes/class-sim0hzl-statements.php:98
+msgid "Skull and crossbones"
+msgstr ""
+
+#: includes/class-sim0hzl-statements.php:99
+msgid "Exclamation mark"
+msgstr ""
+
+#: includes/class-sim0hzl-statements.php:100
+msgid "Health hazard"
+msgstr ""
+
+#: includes/class-sim0hzl-statements.php:101
+msgid "Environment"
+msgstr ""
+
+#: includes/class-sim0hzl-statements.php:112
+msgid "Danger"
+msgstr ""
+
+#: includes/class-sim0hzl-statements.php:113
+msgid "Warning"
+msgstr ""
