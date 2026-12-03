@@ -18,6 +18,11 @@ final class Sim0HZL_Settings {
 	const SECTION = 'sim0hzl';
 
 	/**
+	 * Paid plugin on Gumroad (verified live before this commit).
+	 */
+	const PRO_URL = 'https://joesimo.gumroad.com/l/hazard-labels-clp';
+
+	/**
 	 * Register hooks.
 	 *
 	 * @return void
@@ -26,6 +31,7 @@ final class Sim0HZL_Settings {
 		add_filter( 'woocommerce_get_sections_products', array( __CLASS__, 'add_section' ) );
 		add_filter( 'woocommerce_get_settings_products', array( __CLASS__, 'get_settings' ), 10, 2 );
 		add_filter( 'plugin_action_links_' . plugin_basename( SIM0HZL_FILE ), array( __CLASS__, 'action_links' ) );
+		add_action( 'woocommerce_admin_field_sim0hzl_pro_card', array( __CLASS__, 'render_pro_card' ) );
 	}
 
 	/**
@@ -128,17 +134,34 @@ final class Sim0HZL_Settings {
 				'type' => 'sectionend',
 				'id'   => 'sim0hzl_supplier',
 			),
+			array(
+				'type' => 'sim0hzl_pro_card',
+			),
 		);
 	}
 
 	/**
-	 * Settings link on the Plugins screen.
+	 * Settings and Get Pro links on the Plugins screen.
 	 *
 	 * @param array<int|string, string> $links Links.
 	 * @return array<int|string, string>
 	 */
 	public static function action_links( $links ) {
-		array_unshift( $links, '<a href="' . esc_url( self::url() ) . '">' . esc_html__( 'Settings', 'sim0-hazard-labels-for-woocommerce' ) . '</a>' );
+		$settings = '<a href="' . esc_url( self::url() ) . '">' . esc_html__( 'Settings', 'sim0-hazard-labels-for-woocommerce' ) . '</a>';
+		$pro      = '<a href="' . esc_url( self::PRO_URL ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Get Pro', 'sim0-hazard-labels-for-woocommerce' ) . '</a>';
+		array_unshift( $links, $settings, $pro );
 		return $links;
+	}
+
+	/**
+	 * Static Get Pro card at the bottom of this plugin's settings section only.
+	 *
+	 * @return void
+	 */
+	public static function render_pro_card() {
+		echo '<div class="sim0hzl-pro-card" style="margin:16px 0 0;max-width:800px;padding:12px 16px;border:1px solid #c3c4c7;border-radius:4px;background:#fff;">';
+		echo '<p style="margin:0 0 8px;">' . esc_html__( 'A separate paid plugin, Hazard Labels (CLP) for WooCommerce, is $49 a year and adds a label for each variation, category defaults, a short label summary in the cart, checkout, order emails and order pages, CSV import and export, a report of published products with a missing or incomplete label, built-in statements and signal word in all 24 official EU languages, and a wording field for statements that have a blank or a choice.', 'sim0-hazard-labels-for-woocommerce' ) . '</p>';
+		echo '<p style="margin:0;"><a class="button button-secondary" href="' . esc_url( self::PRO_URL ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Get Pro', 'sim0-hazard-labels-for-woocommerce' ) . '</a></p>';
+		echo '</div>';
 	}
 }

@@ -6,7 +6,7 @@ Tested up to: 7.1
 Requires PHP: 7.4
 WC requires at least: 8.5
 WC tested up to: 11.3
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -59,6 +59,8 @@ This plugin displays the label elements you enter. It does not classify products
 = Pro version =
 
 This plugin is complete and stays free. A separate paid plugin, [Hazard Labels (CLP) for WooCommerce](https://joesimo.gumroad.com/l/hazard-labels-clp), is $49 a year and adds a label for each variation, category defaults, a short label summary in the cart, checkout, order emails and order pages, CSV import and export, a report of published products with a missing or incomplete label, built-in statements and signal word in all 24 official EU languages, and a wording field for statements that have a blank or a choice. It imports the values you entered here in one click. The free plugin pauses while the paid plugin is active, so two labels are not shown.
+
+Launch offer: 25% off your first year with code LAUNCH25, through December 31, 2026, on the [Hazard Labels (CLP) for WooCommerce](https://joesimo.gumroad.com/l/hazard-labels-clp?offer_code=LAUNCH25) page.
 
 == Installation ==
 
@@ -121,6 +123,10 @@ From 1 January 2028, Article 48a of Regulation (EU) 2024/2865 says a distance sa
 
 == Changelog ==
 
+= 1.0.2 =
+* Settings and Plugins screen: a Get Pro link to the paid Hazard Labels (CLP) plugin on Gumroad.
+* Readme: launch offer of 25% off the first year with code LAUNCH25, through December 31, 2026.
+
 = 1.0.1 =
 * The setup notice now shows only on the Plugins screen and can be dismissed for good.
 
@@ -128,6 +134,9 @@ From 1 January 2028, Article 48a of Regulation (EU) 2024/2865 says a distance sa
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.0.2 =
+Adds a Get Pro link on the Plugins screen and on the Hazard labels settings page.
 
 = 1.0.1 =
 The setup notice shows only on the Plugins screen.
