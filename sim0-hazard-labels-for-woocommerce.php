@@ -1,8 +1,8 @@
 <?php
 /**
- * Plugin Name:          Sim0 Hazard Labels (CLP) for WooCommerce
+ * Plugin Name:          Sim0 CLP Hazard Labels: GHS Pictograms, H and P Statements and UFI for WooCommerce
  * Description:          Show CLP hazard pictograms, signal word, H, EUH and P statements, UFI and supplier details on WooCommerce product pages.
- * Version:              1.0.2
+ * Version:              1.0.3
  * Author:               Joe Simo
  * Text Domain:          sim0-hazard-labels-for-woocommerce
  * Domain Path:          /languages
@@ -19,7 +19,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SIM0HZL_VERSION', '1.0.2' );
+define( 'SIM0HZL_VERSION', '1.0.3' );
 define( 'SIM0HZL_FILE', __FILE__ );
 define( 'SIM0HZL_PATH', plugin_dir_path( __FILE__ ) );
 define( 'SIM0HZL_URL', plugin_dir_url( __FILE__ ) );

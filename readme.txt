@@ -1,20 +1,20 @@
-=== Sim0 Hazard Labels (CLP) for WooCommerce ===
+=== Sim0 CLP Hazard Labels: GHS Pictograms, H and P Statements and UFI for WooCommerce ===
 Contributors: joesimo
 Tags: clp, hazard label, hazard pictograms, ufi, clp woocommerce
 Requires at least: 6.5
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
 WC requires at least: 8.5
 WC tested up to: 11.3
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Show CLP hazard labels with pictograms, signal word, H, EUH and P statements, UFI and supplier details on WooCommerce product pages.
+Show CLP hazard labels on WooCommerce product pages: GHS pictograms, signal word, H and P statements and UFI, for candles, oils and cleaners.
 
 == Description ==
 
-Shops that sell candles, wax melts, essential oils, cleaning products, paints, resins and similar mixtures often have a CLP hazard label on the pack. In the EU, the 2024 revision of the CLP Regulation (Regulation (EU) 2024/2865) adds Article 48a: from 1 January 2028, a distance sales offer such as a product page has to show the label elements of Article 17, including pictograms, signal word, statements, supplier details, nominal quantity and UFI. Sim0 Hazard Labels (CLP) for WooCommerce lets you show the same label elements on the product page, so shoppers can see them before they buy.
+Shops that sell candles, wax melts, essential oils, cleaning products, paints, resins and similar mixtures often have a CLP hazard label on the pack. In the EU, the 2024 revision of the CLP Regulation (Regulation (EU) 2024/2865) adds Article 48a: from 1 January 2028, a distance sales offer such as a product page has to show the label elements of Article 17, including pictograms, signal word, statements, supplier details, nominal quantity and UFI. Sim0 CLP Hazard Labels lets you show the same label elements on the product page, so shoppers can see them before they buy.
 
 = Label elements =
 
@@ -115,13 +115,27 @@ A UFI is a unique formula identifier, a 16 character code in the format XXXX-XXX
 
 From 1 January 2028, Article 48a of Regulation (EU) 2024/2865 says a distance sales offer for a hazardous substance or mixture, such as a product page, has to show the label elements of Article 17, including pictograms, signal word and statements. Check with a qualified advisor whether your products are in scope. The plugin displays the label elements you enter. It does not classify your product.
 
+= How can I see which products already show a hazard label? =
+
+Open Products > All Products. The Hazard label column says Shown for products that show a hazard label and Not set for the rest. You can hide the column under Screen Options.
+
+= Does it show the GHS hazard pictograms? =
+
+Yes. CLP uses the nine GHS hazard pictograms, GHS01 to GHS09. Tick the ones on your label and they show on the product page with the signal word and the H and P statements.
+
 == Screenshots ==
 
-1. A hazard label in its own tab on a product page.
-2. The Hazard labels tab in the product editor.
-3. Store settings under WooCommerce > Settings > Products > Hazard labels.
+1. A CLP hazard label with GHS pictograms, signal word, H and P statements, UFI and supplier in its own tab on a product page (Storefront theme).
+2. The Hazard label tab in the product editor, with pictogram, H statement and P statement pickers.
+3. Store settings for the supplier details and tab title under WooCommerce > Settings > Products > Hazard labels.
+4. New in 1.0.3: the Hazard label column in Products > All Products shows which products show a label.
 
 == Changelog ==
+
+= 1.0.3 =
+* New Hazard label column in Products > All Products: it says Shown or Not set for each product, so you can spot products that still need a label. Hide it under Screen Options if you do not need it.
+* Clearer plugin name, short description, FAQ and new screenshots.
+* Tested with WordPress 7.2.
 
 = 1.0.2 =
 * Settings and Plugins screen: a Get Pro link to the paid Hazard Labels (CLP) plugin on Gumroad.
@@ -134,6 +148,9 @@ From 1 January 2028, Article 48a of Regulation (EU) 2024/2865 says a distance sa
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.0.3 =
+Adds a Hazard label column to the Products list. Tested with WordPress 7.2.
 
 = 1.0.2 =
 Adds a Get Pro link on the Plugins screen and on the Hazard labels settings page.
