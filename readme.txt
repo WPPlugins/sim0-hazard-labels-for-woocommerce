@@ -6,7 +6,7 @@ Tested up to: 7.2
 Requires PHP: 7.4
 WC requires at least: 8.5
 WC tested up to: 11.3
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -46,6 +46,7 @@ Works with classic themes such as Storefront and with block themes such as Twent
 = Other details =
 
 * Simple and variable products. For a variable product, the label set on the product covers all of its variations
+* Bulk edit: show or hide the label, set the signal word and add, remove or set pictograms on many products at once from Products > All Products
 * The closing line "Always follow the information on the product label." can be changed or hidden with the `sim0hzl_label_note` filter
 * Developer filter `sim0hzl_label` for the label elements
 * Declares compatibility with High-Performance Order Storage (HPOS) and the Cart and Checkout blocks
@@ -70,6 +71,10 @@ Launch offer: 25% off your first year with code LAUNCH25, through December 31, 2
 4. Edit a product, open the Hazard labels tab in the Product data box, enter the label elements and update the product.
 
 == Frequently Asked Questions ==
+
+= Can I set the signal word or pictograms on many products at once? =
+
+Yes. In Products > All Products, tick the products, choose Edit under Bulk actions and click Apply. The hazard label fields are at the bottom of the bulk edit box: Show label, Signal word and Pictograms. For pictograms, tick the ones you want and choose Add ticked, Remove ticked or Use only ticked, then click Update. Use only ticked with no boxes ticked removes all pictograms from the selected products. Fields left on No change keep each product's own value. H, EUH and P statements, UFI, substances, quantity and supplier stay per product and are not changed by bulk edit. The Hazard label column then shows which products show a label.
 
 = I activated the plugin but my shoppers see nothing. What do I do? =
 
@@ -128,9 +133,13 @@ Yes. CLP uses the nine GHS hazard pictograms, GHS01 to GHS09. Tick the ones on y
 1. A CLP hazard label with GHS pictograms, signal word, H and P statements, UFI and supplier in its own tab on a product page (Storefront theme).
 2. The Hazard label tab in the product editor, with pictogram, H statement and P statement pickers.
 3. Store settings for the supplier details and tab title under WooCommerce > Settings > Products > Hazard labels.
-4. New in 1.0.3: the Hazard label column in Products > All Products shows which products show a label.
+4. The Hazard label column in Products > All Products shows which products show a label.
+5. New in 1.0.4: hazard label fields in Products > Bulk actions > Edit set the signal word and pictograms on many products at once.
 
 == Changelog ==
+
+= 1.0.4 =
+* New: bulk edit. In Products > All Products, choose Bulk actions > Edit to show or hide the hazard label, set the signal word, and add, remove or set pictograms on many products at once. Fields left on No change keep each product's own value. Statements and the other label fields are not changed.
 
 = 1.0.3 =
 * New Hazard label column in Products > All Products: it says Shown or Not set for each product, so you can spot products that still need a label. Hide it under Screen Options if you do not need it.
@@ -148,6 +157,9 @@ Yes. CLP uses the nine GHS hazard pictograms, GHS01 to GHS09. Tick the ones on y
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.0.4 =
+Adds hazard label fields to Products > Bulk actions > Edit, so you can set the signal word and pictograms on many products at once.
 
 = 1.0.3 =
 Adds a Hazard label column to the Products list. Tested with WordPress 7.2.
