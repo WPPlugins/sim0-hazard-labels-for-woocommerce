@@ -6,7 +6,7 @@ Tested up to: 7.2
 Requires PHP: 7.4
 WC requires at least: 8.5
 WC tested up to: 11.3
-Stable tag: 1.0.4
+Stable tag: 1.0.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -47,6 +47,7 @@ Works with classic themes such as Storefront and with block themes such as Twent
 
 * Simple and variable products. For a variable product, the label set on the product covers all of its variations
 * Bulk edit: show or hide the label, set the signal word and add, remove or set pictograms on many products at once from Products > All Products
+* Products list filter and column: filter Products > All Products by hazard label status (Shown or Not set), signal word (Danger or Warning) or GHS pictogram (GHS01 to GHS09) before bulk editing
 * The closing line "Always follow the information on the product label." can be changed or hidden with the `sim0hzl_label_note` filter
 * Developer filter `sim0hzl_label` for the label elements
 * Declares compatibility with High-Performance Order Storage (HPOS) and the Cart and Checkout blocks
@@ -122,7 +123,7 @@ From 1 January 2028, Article 48a of Regulation (EU) 2024/2865 says a distance sa
 
 = How can I see which products already show a hazard label? =
 
-Open Products > All Products. The Hazard label column says Shown for products that show a hazard label and Not set for the rest. You can hide the column under Screen Options.
+Open Products > All Products. The Hazard label column says Shown (in green) for products that show a hazard label and Not set for the rest. Hover over Shown to see the active signal word, pictograms and statement counts. Use the Filter by hazard label dropdown above the table to show only products with a label, without a label, with a specific signal word (Danger or Warning), or with a specific GHS pictogram (GHS01 to GHS09) before bulk editing. You can hide the column under Screen Options.
 
 = Does it show the GHS hazard pictograms? =
 
@@ -134,9 +135,14 @@ Yes. CLP uses the nine GHS hazard pictograms, GHS01 to GHS09. Tick the ones on y
 2. The Hazard label tab in the product editor, with pictogram, H statement and P statement pickers.
 3. Store settings for the supplier details and tab title under WooCommerce > Settings > Products > Hazard labels.
 4. The Hazard label column in Products > All Products shows which products show a label.
-5. New in 1.0.4: hazard label fields in Products > Bulk actions > Edit set the signal word and pictograms on many products at once.
+5. Hazard label fields in Products > Bulk actions > Edit set the signal word and pictograms on many products at once.
+6. New in 1.0.5: Filter Products > All Products by hazard label status, signal word or GHS pictogram before bulk editing.
 
 == Changelog ==
+
+= 1.0.5 =
+* New: Filter by hazard label dropdown in Products > All Products, so you can filter by Shown, Not set, signal word (Danger or Warning) or GHS pictogram (GHS01 to GHS09) before bulk editing.
+* Clearer Hazard label column: Shown is now color-coded in green, and hovering over Shown lists the active signal word, pictograms and statement counts for that product.
 
 = 1.0.4 =
 * New: bulk edit. In Products > All Products, choose Bulk actions > Edit to show or hide the hazard label, set the signal word, and add, remove or set pictograms on many products at once. Fields left on No change keep each product's own value. Statements and the other label fields are not changed.
@@ -157,6 +163,9 @@ Yes. CLP uses the nine GHS hazard pictograms, GHS01 to GHS09. Tick the ones on y
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.0.5 =
+Adds a Filter by hazard label dropdown to Products > All Products and a color-coded Hazard label column with active label tooltips.
 
 = 1.0.4 =
 Adds hazard label fields to Products > Bulk actions > Edit, so you can set the signal word and pictograms on many products at once.

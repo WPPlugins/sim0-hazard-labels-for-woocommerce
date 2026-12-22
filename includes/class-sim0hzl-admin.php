@@ -24,6 +24,9 @@ final class Sim0HZL_Admin {
 		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'enqueue' ) );
 		add_filter( 'manage_edit-product_columns', array( __CLASS__, 'add_list_column' ), 20 );
 		add_action( 'manage_product_posts_custom_column', array( __CLASS__, 'render_list_column' ), 10, 2 );
+		add_action( 'restrict_manage_posts', array( __CLASS__, 'render_list_filter' ), 20 );
+		add_action( 'pre_get_posts', array( __CLASS__, 'apply_list_filter' ) );
+		add_filter( 'posts_where', array( __CLASS__, 'filter_list_where' ), 10, 2 );
 		add_action( 'woocommerce_product_bulk_edit_end', array( __CLASS__, 'render_bulk_edit' ) );
 		add_action( 'woocommerce_product_bulk_edit_save', array( __CLASS__, 'save_bulk_edit' ) );
 	}
@@ -49,6 +52,40 @@ final class Sim0HZL_Admin {
 	}
 
 	/**
+	 * Short human-readable summary of an active hazard label for the Products list tooltip.
+	 *
+	 * @param array{pictograms: array<int, string>, signal: string, hazard: array<string, string>, precaution: array<string, string>, substances: string, ufi: string, supplier_name: string, supplier_address: string, supplier_phone: string, quantity: string, sds_url: string} $label Active label elements.
+	 * @return string
+	 */
+	private static function label_summary( array $label ): string {
+		$parts        = array();
+		$signal_words = Sim0HZL_Statements::signal_words();
+		if ( '' !== $label['signal'] && isset( $signal_words[ $label['signal'] ] ) ) {
+			$parts[] = $signal_words[ $label['signal'] ];
+		}
+		if ( ! empty( $label['pictograms'] ) ) {
+			$parts[] = implode( ', ', $label['pictograms'] );
+		}
+		$h_count = count( $label['hazard'] );
+		if ( $h_count > 0 ) {
+			$parts[] = sprintf(
+				/* translators: %d: number of hazard statements */
+				_n( '%d hazard statement', '%d hazard statements', $h_count, 'sim0-hazard-labels-for-woocommerce' ),
+				$h_count
+			);
+		}
+		$p_count = count( $label['precaution'] );
+		if ( $p_count > 0 ) {
+			$parts[] = sprintf(
+				/* translators: %d: number of precautionary statements */
+				_n( '%d precautionary statement', '%d precautionary statements', $p_count, 'sim0-hazard-labels-for-woocommerce' ),
+				$p_count
+			);
+		}
+		return implode( '; ', $parts );
+	}
+
+	/**
 	 * Render the Hazard label column: Shown when the product page shows one, Not set otherwise.
 	 *
 	 * @param string $column  Column id.
@@ -63,11 +100,170 @@ final class Sim0HZL_Admin {
 		if ( ! $product instanceof WC_Product ) {
 			return;
 		}
-		if ( null !== Sim0HZL_Data::get_label( $product ) ) {
-			echo '<span class="sim0hzl-col-shown">' . esc_html__( 'Shown', 'sim0-hazard-labels-for-woocommerce' ) . '</span>';
+		$label = Sim0HZL_Data::get_label( $product );
+		if ( null !== $label ) {
+			$summary = self::label_summary( $label );
+			if ( '' !== $summary ) {
+				echo '<span class="sim0hzl-col-shown" title="' . esc_attr( $summary ) . '">' . esc_html__( 'Shown', 'sim0-hazard-labels-for-woocommerce' ) . '</span>';
+			} else {
+				echo '<span class="sim0hzl-col-shown">' . esc_html__( 'Shown', 'sim0-hazard-labels-for-woocommerce' ) . '</span>';
+			}
 		} else {
 			echo '<span class="sim0hzl-col-unset">' . esc_html__( 'Not set', 'sim0-hazard-labels-for-woocommerce' ) . '</span>';
 		}
+	}
+
+	/**
+	 * Allowed filter values for the Products list dropdown.
+	 *
+	 * @return array<int, string>
+	 */
+	private static function allowed_list_filters(): array {
+		$allowed = array( 'on', 'off', 'danger', 'warning' );
+		foreach ( array_keys( Sim0HZL_Statements::pictograms() ) as $code ) {
+			$allowed[] = strtolower( $code );
+		}
+		return $allowed;
+	}
+
+	/**
+	 * Read the validated hazard label Products list filter value from the query string.
+	 *
+	 * @return string One of 'on', 'off', 'danger', 'warning', 'ghs01'..'ghs09', or ''.
+	 */
+	public static function get_list_filter(): string {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only Products list filter.
+		if ( ! isset( $_GET['sim0hzl_filter'] ) || ! is_scalar( $_GET['sim0hzl_filter'] ) ) {
+			return '';
+		}
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only Products list filter.
+		$value = sanitize_key( wp_unslash( (string) $_GET['sim0hzl_filter'] ) );
+		return in_array( $value, self::allowed_list_filters(), true ) ? $value : '';
+	}
+
+	/**
+	 * Render the hazard label filter dropdown in Products > All Products.
+	 *
+	 * @param string $post_type Current list table post type.
+	 * @return void
+	 */
+	public static function render_list_filter( $post_type ): void {
+		if ( 'product' !== $post_type || self::is_paused() ) {
+			return;
+		}
+		$current = self::get_list_filter();
+		$options = array(
+			''        => __( 'Filter by hazard label', 'sim0-hazard-labels-for-woocommerce' ),
+			'on'      => __( 'Hazard label: Shown', 'sim0-hazard-labels-for-woocommerce' ),
+			'off'     => __( 'Hazard label: Not set', 'sim0-hazard-labels-for-woocommerce' ),
+			'danger'  => __( 'Hazard label: Danger', 'sim0-hazard-labels-for-woocommerce' ),
+			'warning' => __( 'Hazard label: Warning', 'sim0-hazard-labels-for-woocommerce' ),
+		);
+		foreach ( Sim0HZL_Statements::pictograms() as $code => $name ) {
+			$options[ strtolower( $code ) ] = sprintf(
+				/* translators: 1: GHS pictogram code, 2: pictogram name */
+				__( 'Pictogram: %1$s %2$s', 'sim0-hazard-labels-for-woocommerce' ),
+				$code,
+				$name
+			);
+		}
+		echo '<select name="sim0hzl_filter" id="sim0hzl_filter" aria-label="' . esc_attr__( 'Filter by hazard label', 'sim0-hazard-labels-for-woocommerce' ) . '">';
+		foreach ( $options as $value => $label ) {
+			echo '<option value="' . esc_attr( $value ) . '"' . selected( $current, $value, false ) . '>' . esc_html( $label ) . '</option>';
+		}
+		echo '</select>';
+	}
+
+	/**
+	 * Apply the hazard label filter to the Products list main query.
+	 *
+	 * @param mixed $query Main WP_Query instance.
+	 * @return void
+	 */
+	public static function apply_list_filter( $query ): void {
+		if ( ! $query instanceof WP_Query || ! is_admin() || ! $query->is_main_query() || self::is_paused() ) {
+			return;
+		}
+		if ( 'product' !== $query->get( 'post_type' ) ) {
+			return;
+		}
+		$filter = self::get_list_filter();
+		if ( '' === $filter ) {
+			return;
+		}
+		$query->set( 'sim0hzl_list_filter', $filter );
+	}
+
+	/**
+	 * Append SQL EXISTS / NOT EXISTS clauses for the hazard label Products list filter.
+	 *
+	 * @param string $where SQL WHERE clause.
+	 * @param mixed  $query WP_Query instance.
+	 * @return string
+	 */
+	public static function filter_list_where( $where, $query ): string {
+		if ( ! $query instanceof WP_Query || self::is_paused() ) {
+			return $where;
+		}
+		$filter = $query->get( 'sim0hzl_list_filter' );
+		if ( ! is_string( $filter ) || ! in_array( $filter, self::allowed_list_filters(), true ) ) {
+			return $where;
+		}
+		global $wpdb;
+		$sql = null;
+
+		if ( 'on' === $filter ) {
+			$sql = $wpdb->prepare(
+				" AND EXISTS ( SELECT 1 FROM {$wpdb->postmeta} AS sim0hzl_pm WHERE sim0hzl_pm.post_id = {$wpdb->posts}.ID AND ( ( sim0hzl_pm.meta_key = %s AND sim0hzl_pm.meta_value IN ( %s, %s ) ) OR ( sim0hzl_pm.meta_key IN ( %s, %s, %s ) AND sim0hzl_pm.meta_value LIKE %s AND sim0hzl_pm.meta_value != %s ) ) ) AND NOT EXISTS ( SELECT 1 FROM {$wpdb->postmeta} AS sim0hzl_hide WHERE sim0hzl_hide.post_id = {$wpdb->posts}.ID AND sim0hzl_hide.meta_key = %s AND sim0hzl_hide.meta_value = %s )",
+				'_sim0hzl_signal',
+				'danger',
+				'warning',
+				'_sim0hzl_pictograms',
+				'_sim0hzl_hazard',
+				'_sim0hzl_precaution',
+				'a:%',
+				'a:0:{}',
+				'_sim0hzl_show',
+				'no'
+			);
+		} elseif ( 'off' === $filter ) {
+			$sql = $wpdb->prepare(
+				" AND ( EXISTS ( SELECT 1 FROM {$wpdb->postmeta} AS sim0hzl_hide WHERE sim0hzl_hide.post_id = {$wpdb->posts}.ID AND sim0hzl_hide.meta_key = %s AND sim0hzl_hide.meta_value = %s ) OR NOT EXISTS ( SELECT 1 FROM {$wpdb->postmeta} AS sim0hzl_pm WHERE sim0hzl_pm.post_id = {$wpdb->posts}.ID AND ( ( sim0hzl_pm.meta_key = %s AND sim0hzl_pm.meta_value IN ( %s, %s ) ) OR ( sim0hzl_pm.meta_key IN ( %s, %s, %s ) AND sim0hzl_pm.meta_value LIKE %s AND sim0hzl_pm.meta_value != %s ) ) ) )",
+				'_sim0hzl_show',
+				'no',
+				'_sim0hzl_signal',
+				'danger',
+				'warning',
+				'_sim0hzl_pictograms',
+				'_sim0hzl_hazard',
+				'_sim0hzl_precaution',
+				'a:%',
+				'a:0:{}'
+			);
+		} elseif ( 'danger' === $filter || 'warning' === $filter ) {
+			$sql = $wpdb->prepare(
+				" AND EXISTS ( SELECT 1 FROM {$wpdb->postmeta} AS sim0hzl_pm WHERE sim0hzl_pm.post_id = {$wpdb->posts}.ID AND sim0hzl_pm.meta_key = %s AND sim0hzl_pm.meta_value = %s ) AND NOT EXISTS ( SELECT 1 FROM {$wpdb->postmeta} AS sim0hzl_hide WHERE sim0hzl_hide.post_id = {$wpdb->posts}.ID AND sim0hzl_hide.meta_key = %s AND sim0hzl_hide.meta_value = %s )",
+				'_sim0hzl_signal',
+				$filter,
+				'_sim0hzl_show',
+				'no'
+			);
+		} else {
+			$code = strtoupper( $filter );
+			$like = '%' . $wpdb->esc_like( 's:' . strlen( $code ) . ':"' . $code . '";' ) . '%';
+			$sql  = $wpdb->prepare(
+				" AND EXISTS ( SELECT 1 FROM {$wpdb->postmeta} AS sim0hzl_pm WHERE sim0hzl_pm.post_id = {$wpdb->posts}.ID AND sim0hzl_pm.meta_key = %s AND sim0hzl_pm.meta_value LIKE %s ) AND NOT EXISTS ( SELECT 1 FROM {$wpdb->postmeta} AS sim0hzl_hide WHERE sim0hzl_hide.post_id = {$wpdb->posts}.ID AND sim0hzl_hide.meta_key = %s AND sim0hzl_hide.meta_value = %s )",
+				'_sim0hzl_pictograms',
+				$like,
+				'_sim0hzl_show',
+				'no'
+			);
+		}
+
+		if ( is_string( $sql ) ) {
+			$where .= $sql;
+		}
+		return $where;
 	}
 
 	/**
@@ -97,7 +293,7 @@ final class Sim0HZL_Admin {
 		if ( 'edit.php' === $hook && $list_screen && 'edit-product' === $list_screen->id ) {
 			wp_register_style( 'sim0hzl-list', false, array(), SIM0HZL_VERSION );
 			wp_enqueue_style( 'sim0hzl-list' );
-			wp_add_inline_style( 'sim0hzl-list', '.wp-list-table .column-sim0hzl{width:8em;}.sim0hzl-col-unset{color:#646970;}.inline-edit-row .sim0hzl-bulk{clear:both;}.inline-edit-row .sim0hzl-bulk label{display:flow-root;clear:both;margin:.3em 0;}.inline-edit-row .sim0hzl-bulk span.title{line-height:1.4;padding-top:.25em;}.inline-edit-row .sim0hzl-bulk select{width:auto;min-width:12em;max-width:100%;}.inline-edit-row .sim0hzl-bulk-pictograms{display:grid;grid-template-columns:repeat(auto-fill,minmax(14em,1fr));gap:.1em 1em;margin:.2em 0 .5em;padding:0;list-style:none}.inline-edit-row .sim0hzl-bulk-pictograms label{display:inline;float:none;clear:none;}' );
+			wp_add_inline_style( 'sim0hzl-list', '.wp-list-table .column-sim0hzl{width:8.5em;}.sim0hzl-col-shown{color:#007017;font-weight:600;}.sim0hzl-col-unset{color:#646970;}.inline-edit-row .sim0hzl-bulk{clear:both;}.inline-edit-row .sim0hzl-bulk label{display:flow-root;clear:both;margin:.3em 0;}.inline-edit-row .sim0hzl-bulk span.title{line-height:1.4;padding-top:.25em;}.inline-edit-row .sim0hzl-bulk select{width:auto;min-width:12em;max-width:100%;}.inline-edit-row .sim0hzl-bulk-pictograms{display:grid;grid-template-columns:repeat(auto-fill,minmax(14em,1fr));gap:.1em 1em;margin:.2em 0 .5em;padding:0;list-style:none}.inline-edit-row .sim0hzl-bulk-pictograms label{display:inline;float:none;clear:none;}' );
 			return;
 		}
 		if ( 'post.php' !== $hook && 'post-new.php' !== $hook ) {
