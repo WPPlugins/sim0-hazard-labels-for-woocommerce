@@ -36,13 +36,12 @@ final class Sim0HZL_Onboarding {
 	}
 
 	/**
-	 * Meta query that matches a product with the plugin's data saved.
+	 * Single-meta queries that match a product with the plugin's data saved.
 	 *
-	 * @return array<int|string, mixed>
+	 * @return array<int, array<string, mixed>>
 	 */
-	private static function meta_query() {
+	private static function meta_queries() {
 		return array(
-			'relation' => 'OR',
 			array(
 				'key'     => '_sim0hzl_signal',
 				'value'   => '',
@@ -73,21 +72,26 @@ final class Sim0HZL_Onboarding {
 	 * @return int
 	 */
 	private static function first_product_id( $status = 'any' ) {
-		$ids = get_posts(
-			array(
-				'post_type'              => 'product',
-				'post_status'            => $status,
-				'posts_per_page'         => 1,
-				'fields'                 => 'ids',
-				'orderby'                => 'date',
-				'order'                  => 'DESC',
-				'no_found_rows'          => true,
-				'update_post_term_cache' => false,
-				'update_post_meta_cache' => false,
-				'meta_query'             => self::meta_query(), // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- One row, indexed meta key, admin screens only.
-			)
-		);
-		return $ids ? absint( $ids[0] ) : 0;
+		foreach ( self::meta_queries() as $meta_query ) {
+			$ids = get_posts(
+				array(
+					'post_type'              => 'product',
+					'post_status'            => $status,
+					'posts_per_page'         => 1,
+					'fields'                 => 'ids',
+					'orderby'                => 'date',
+					'order'                  => 'DESC',
+					'no_found_rows'          => true,
+					'update_post_term_cache' => false,
+					'update_post_meta_cache' => false,
+					'meta_query'             => array( $meta_query ), // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- One row, indexed meta key, admin screens only.
+				)
+			);
+			if ( ! empty( $ids ) ) {
+				return absint( $ids[0] );
+			}
+		}
+		return 0;
 	}
 
 	/**

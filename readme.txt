@@ -6,7 +6,7 @@ Tested up to: 7.2
 Requires PHP: 7.4
 WC requires at least: 8.5
 WC tested up to: 11.3
-Stable tag: 1.0.5
+Stable tag: 1.0.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -60,9 +60,7 @@ This plugin displays the label elements you enter. It does not classify products
 
 = Pro version =
 
-This plugin is complete and stays free. A separate paid plugin, [Hazard Labels (CLP) for WooCommerce](https://joesimo.gumroad.com/l/hazard-labels-clp), is $49 a year and adds a label for each variation, category defaults, a short label summary in the cart, checkout, order emails and order pages, CSV import and export, a report of published products with a missing or incomplete label, built-in statements and signal word in all 24 official EU languages, and a wording field for statements that have a blank or a choice. It imports the values you entered here in one click. The free plugin pauses while the paid plugin is active, so two labels are not shown.
-
-Launch offer: 25% off your first year with code LAUNCH25, through December 31, 2026, on the [Hazard Labels (CLP) for WooCommerce](https://joesimo.gumroad.com/l/hazard-labels-clp?offer_code=LAUNCH25) page.
+This plugin is complete and stays free. A separate paid plugin, [Hazard Labels (CLP) for WooCommerce](https://joesimo.gumroad.com/l/hazard-labels-clp), is $49 a year and adds a label for each variation, category defaults, a short label summary in the cart, checkout, order emails and order pages, CSV import and export, a report of published products with a missing or incomplete label, built-in statements and signal word in all 24 official EU languages, and a wording field for statements that have a blank or a choice. Activate it while this plugin is still active and your product pages keep showing the labels you entered here read-only until you import them or choose Stop showing them in the Hazard labels settings. The import is offered on the Plugins screen and stays available in the Hazard labels settings; it fills empty fields only, does not change your data in this plugin, and lets you edit the labels there and use them in the cart, checkout and orders. The free plugin pauses while the paid plugin is active, so two labels are not shown.
 
 == Installation ==
 
@@ -140,6 +138,9 @@ Yes. CLP uses the nine GHS hazard pictograms, GHS01 to GHS09. Tick the ones on y
 
 == Changelog ==
 
+= 1.0.6 =
+* Fixed: the Plugins page and the settings page could load slowly while the setup notice was shown.
+
 = 1.0.5 =
 * New: Filter by hazard label dropdown in Products > All Products, so you can filter by Shown, Not set, signal word (Danger or Warning) or GHS pictogram (GHS01 to GHS09) before bulk editing.
 * Clearer Hazard label column: Shown is now color-coded in green, and hovering over Shown lists the active signal word, pictograms and statement counts for that product.
@@ -163,6 +164,9 @@ Yes. CLP uses the nine GHS hazard pictograms, GHS01 to GHS09. Tick the ones on y
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.0.6 =
+Fixes slow loading on the Plugins page and the Hazard labels settings page while the setup notice is shown.
 
 = 1.0.5 =
 Adds a Filter by hazard label dropdown to Products > All Products and a color-coded Hazard label column with active label tooltips.
